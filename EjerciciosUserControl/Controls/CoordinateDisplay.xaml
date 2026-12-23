@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="EjerciciosUserControl.Controls.CoordinateDisplay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:EjerciciosUserControl.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="80" d:DesignWidth="220">
+
+    <StackPanel>
+        <TextBlock Text="{Binding Titulo, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontWeight="Bold"
+                   FontSize="16"/>
+
+        <TextBlock Text="{Binding CoordenadaX, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+
+        <TextBlock Text="{Binding CoordenadaY, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+    </StackPanel>
+</UserControl>

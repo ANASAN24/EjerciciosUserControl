@@ -1,0 +1,184 @@
+﻿<Window x:Class="EjerciciosUserControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EjerciciosUserControl"
+        xmlns:controls="clr-namespace:EjerciciosUserControl.Controls"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <StackPanel>
+
+            <!-- EJERCICIO 1 -->
+            <Border BorderBrush="Black"
+                    BorderThickness="1"
+                    Margin="15"
+                    Padding="15">
+
+                <Grid>
+                    <TextBlock Text="Ejercicio 1. ColorLabel"
+                               Background="White"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Top"
+                               Margin="5,-23,0,0"
+                               Padding="5"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Margin="0,15,0,0">
+
+                        <controls:ColorLabel Texto="Aprobado"
+                                             ColorDeFondo="Green"
+                                             Margin="5"/>
+
+                        <controls:ColorLabel Texto="Pendiente"
+                                             ColorDeFondo="Yellow"
+                                             Margin="5"/>
+
+                        <controls:ColorLabel Texto="Sin color"
+                                             ColorDeFondo="Gray"
+                                             Margin="5"/>
+
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- EJERCICIO 2 -->
+            <Border BorderBrush="Black"
+                    BorderThickness="1"
+                    Margin="15"
+                    Padding="15">
+
+                <Grid>
+                    <TextBlock Text="Ejercicio 2. PriceCard"
+               Background="White"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               Margin="5,-23,0,0"
+               Padding="5"/>
+
+                    <StackPanel Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="0,15,0,0">
+
+                        <controls:PriceCard Precio="€49.99"
+                            Descripcion="Suscripción Mensual"
+                            Margin="10"/>
+
+                        <controls:PriceCard Precio="{Binding PrecioPremium}"
+                            Descripcion="Soporte Incluido"
+                            Margin="10"/>
+
+                    </StackPanel>
+                </Grid>
+            </Border>
+            
+            <!-- EJERCICIO 3 -->
+
+                <Border BorderBrush="Black"
+        BorderThickness="1"
+        Margin="15"
+        Padding="15">
+
+                    <Grid>
+                        <TextBlock Text="Ejercicio 3. NumericInput"
+                   Background="White"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Margin="5,-23,0,0"
+                   Padding="5"/>
+
+                        <StackPanel Orientation="Vertical"
+                    HorizontalAlignment="Center"
+                    Margin="0,15,0,0">
+
+                            <controls:NumericInput Valor="{Binding Cantidad}"
+                                   MaxLength="3"
+                                   Margin="5"/>
+
+                            <controls:NumericInput Valor="{Binding Stock}"
+                                   MaxLength="6"
+                                   Margin="5"/>
+
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            <!-- EJERCICIO 4 -->
+
+            <Border BorderBrush="Black"
+        BorderThickness="1"
+        Margin="15"
+        Padding="15">
+
+                <Grid>
+                    <TextBlock Text="Ejercicio 4. AlertIndicator"
+                   Background="White"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Margin="5,-23,0,0"
+                   Padding="5"/>
+
+
+             <StackPanel Orientation="Vertical">
+
+                        <controls:AlertIndicator
+                MensajePrincipal="Conexión OK"
+                AlertaActiva="False"
+                MensajeAdvertencia="Error de red."
+                />
+
+                        <controls:AlertIndicator
+                MensajePrincipal="Procesando Datos"
+                AlertaActiva="True"
+                MensajeAdvertencia="Alta latencia."
+                />
+
+             </StackPanel>
+                        </Grid>
+            </Border>
+            
+            <!-- EJERCICIO 5 -->
+
+            <StackPanel Orientation="Vertical" Margin="10">
+
+                            <controls:FixedLengthInput
+                    LongitudMáxima="8"
+                    Placeholder="Escriba código postal"
+                    Valor="{Binding Codigopostal}"
+                    Margin="5"/>
+
+                            <controls:FixedLengthInput
+                    LongitudMáxima="4"
+                    Placeholder="PIN de seguridad"
+                    Valor="{Binding PINUsuario}"
+                    Margin="5"/>
+
+            </StackPanel>
+            
+           
+            <!-- EJERCICIO 6 -->
+
+            <StackPanel Orientation="Vertical">
+
+                <controls:CoordinateDisplay
+                    Titulo="Posición GPS"
+                    CoordenadaX="12.55"
+                    CoordenadaY="-78.10"
+                    Margin="5"/>
+
+                <controls:CoordinateDisplay
+                    Titulo="Posición Actual"
+                    CoordenadaX="{Binding Latitud}"
+                    CoordenadaY="{Binding Longitud}"
+                    Margin="5"/>
+
+            </StackPanel>
+
+
+        </StackPanel>
+    </Grid>
+</Window>
